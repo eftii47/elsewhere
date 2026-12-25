@@ -469,10 +469,10 @@ a { color: inherit; }
   .quiet-action { min-height: 34px; padding: 0 6px; font-size: 0; }
   .quiet-action .icon { width: 18px; height: 18px; }
   .end-button { min-height: 33px; padding: 0 8px; font-size: 10px; }
-  .chat-transcript { min-height: 230px; max-height: none; padding: 14px 10px 10px; }
+  .chat-transcript { min-height: 180px; max-height: none; padding: 14px 10px 4px; overflow-y: auto; }
   .message-bubble { max-width: min(100%, 350px); padding: 8px 12px 7px; }
   .message-tool { min-height: 32px; }
-  .composer { width: 100%; margin-right: 0; margin-left: 0; padding: 6px; }
+  .composer { width: 100%; margin-right: 0; margin-left: 0; padding: 6px; flex-grow: 1; }
   .composer-controls { gap: 4px; }
   .composer-tools { gap: 1px; }
   .skip-button { min-height: 40px; gap: 3px; padding: 0 7px; font-size: 10px; }
