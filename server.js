@@ -58,8 +58,11 @@ function canMatch(first, second) {
   const firstPreferences = first.data.preferences
   const secondPreferences = second.data.preferences
 
-  if ((firstPreferences.region === 'nearby' || secondPreferences.region === 'nearby')
-    && first.data.network !== second.data.network) return false
+  // Only check network when region is 'nearby' (Same Wi-Fi)
+  // When region is 'anywhere', skip network check for global matching
+  if (firstPreferences.region === 'nearby' || secondPreferences.region === 'nearby') {
+    if (first.data.network !== second.data.network) return false
+  }
 
   if (firstPreferences.interests.length && secondPreferences.interests.length) {
     return firstPreferences.interests.some((interest) => secondPreferences.interests.includes(interest))
