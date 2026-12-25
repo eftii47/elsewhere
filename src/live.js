@@ -1,7 +1,10 @@
 import { io } from 'socket.io-client'
 
+// Use environment variable for production, fallback to relative path for dev via proxy
+const socketUrl = import.meta.env.VITE_SOCKET_URL || '/socket.io'
+
 export function createLiveClient(handlers) {
-  const socket = io({
+  const socket = io(socketUrl, {
     autoConnect: true,
     reconnection: true,
     timeout: 5000,
