@@ -218,7 +218,7 @@ io.on('connection', (socket) => {
   })
 })
 
-server.listen(port, '127.0.0.1', () => {
+server.listen(port, '0.0.0.0', () => {
   console.log(`Live chat relay listening on port ${port}.`)
   for (const addresses of Object.values(os.networkInterfaces())) {
     for (const address of addresses || []) {
