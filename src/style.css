@@ -329,7 +329,7 @@ a { color: inherit; }
 .message-bubble { width: fit-content; max-width: min(90%, 300px); min-width: 0; padding: 7px 11px 6px; border: 1px solid var(--line); border-radius: 15px 15px 15px 4px; background: var(--surface-raised); }
 .message-content.has-attachment .message-bubble { max-width: calc(min(90%, 300px) - 28px); }
 .from-you .message-bubble { border-color: transparent; border-radius: 15px 15px 4px 15px; background: var(--green-soft); }
-.message-bubble p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.42; overflow-wrap: anywhere; }
+.message-bubble p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.3; overflow-wrap: break-word; word-break: break-word; }
 .message-meta { width: 100%; display: flex; align-items: center; gap: 6px; margin-top: 7px; padding: 0 3px; color: var(--quiet); font-size: 9px; line-height: 1.2; }
 .message-row.from-you .message-meta { justify-content: flex-end; }
 .delivery-status { display: inline; margin: 0; color: var(--danger); font-size: 9px; }
@@ -355,6 +355,7 @@ a { color: inherit; }
 .attachment-name { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
 .attachment-audio, .attachment-file { display: flex; align-items: center; gap: 10px; margin-top: 5px; padding: 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); text-decoration: none; }
 .attachment-audio > span, .attachment-file > .icon { color: var(--green); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .attachment-audio strong, .attachment-file strong, .attachment-audio small, .attachment-file small { display: block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .attachment-audio strong, .attachment-file strong { font-size: 11px; }
 .attachment-audio small, .attachment-file small { color: var(--muted); font-size: 9px; }
@@ -368,8 +369,9 @@ a { color: inherit; }
 .skip-button.is-armed, .skip-button.is-armed:hover { border-color: var(--danger); background: var(--danger); color: var(--on-danger); }
 .skip-symbol { display: grid; place-items: center; }
 .skip-button .icon { width: 16px; height: 16px; }
-.composer-tool { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; }
-.composer-tool:hover { background: var(--green-soft); color: var(--green); }
+.composer-tool { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surface); color: var(--muted); cursor: pointer; transition: background 150ms ease, transform 150ms ease; }
+.composer-tool:hover { background: var(--surface-raised); transform: scale(1.1); }
+.composer-tool:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .composer-tool.is-recording { background: var(--danger-soft); color: var(--danger); }
 .composer input:not([type='file']) { width: 100%; min-width: 0; min-height: 38px; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 14px; }
 .composer input::placeholder { color: var(--quiet); }
