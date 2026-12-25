@@ -7,7 +7,7 @@ export default defineConfig({
 		strictPort: true,
 		proxy: {
 			'/socket.io': {
-				target: 'http://127.0.0.1:3001',
+				target: 'https://elsewhere-trn1.onrender.com',
 				changeOrigin: true,
 				ws: true,
 				xfwd: true,
